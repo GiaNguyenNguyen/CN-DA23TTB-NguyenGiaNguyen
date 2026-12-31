@@ -37,16 +37,6 @@ jupyter notebook
 3. Chạy thử nghiệm chính
 Mở [04_KNN_LR_Log_Standardization_120DacTrung.ipynb](./04_KNN_LR_Log_Standardization_120DacTrung.ipynb). Giữ CHE_DO_NHANH = False và SEED = 42 tại ô 1.1, rồi chạy các ô theo thứ tự từ đầu đến cuối bằng Run All Cells.
 
-Nếu lưu dữ liệu ở thư mục khác, có thể thêm một ô trước mục 1.2 của notebook 04 và thay đường dẫn ví dụ bằng đường dẫn trên máy.
-import os
-os.environ["DATA_DIR"] = r"D:\DuDoanChayRung\data"
-4. Xuất dự đoán ngày thứ 61
-Khi có test_features.csv, ô 12.1 tạo bảng submission. Để lưu kết quả, bỏ dấu # trước dòng sau trong ô 12.1 hoặc chạy dòng này trong một ô mới sau khi bảng đã được tạo.
-submission.to_csv("submission.csv", index=False)
-Tệp gồm hai cột, window_id là mã mẫu và y là điểm nguy cơ liên tục từ 0 đến 1. Trong lần chạy của báo cáo, 15.719 trên 37.773 mẫu đạt ngưỡng cảnh báo (41,61%). Tập Kaggle chưa có nhãn thật nên chưa thể xác định bao nhiêu cảnh báo đúng hoặc tính AP trên tập này.
-Cấu hình và kết quả
-Notebook 04 áp dụng log1p cho lượng mưa (pr), độ ẩm riêng (sph), tốc độ gió (vs) và độ hụt áp suất hơi (vpd). Mỗi biến có 8 thống kê gồm trung bình, độ lệch chuẩn, giá trị nhỏ nhất, giá trị lớn nhất, giá trị ngày cuối, trung bình 7 ngày, trung bình 30 ngày và độ dốc. Tổng cộng 15 × 8 = 120 đặc trưng.
-
 Mô hình dùng StandardScaler với tham số học từ tập huấn luyện. KNN xét 15 láng giềng và gán trọng số lớn hơn cho mẫu gần hơn (weights="distance"). Phương án này giữ nguyên tỷ lệ lớp cháy và không cháy.
 So sánh hai mô hình trên 120 đặc trưng
 Mô hình	AP kiểm định	AP kiểm tra nội bộ	Ngưỡng	Precision	Recall	F1-score
