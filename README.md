@@ -1,11 +1,9 @@
 Phân tích dữ liệu môi trường và xây dựng mô hình dự đoán nguy cơ cháy rừng
-[Đọc báo cáo](./DoAnChuyenNganh_DuDoanChayRung.pdf) · [Xem poster](./Poster_NguyenGiaNguyen.png) · [Mở notebook chính](./04_KNN_LR_Log_Standardization_120DacTrung.ipynb) · Hướng dẫn chạy
 
 Đồ án sử dụng 15 biến môi trường trong 60 ngày liên tiếp tại cùng một vị trí để ước tính nguy cơ cháy rừng vào ngày thứ 61. Mỗi mẫu dữ liệu tương ứng với một chuỗi 60 ngày, định danh bằng window_id.
 
 Trong thử nghiệm với 120 đặc trưng thống kê, KNN đạt Average Precision (AP) 0,5059 trên tập kiểm định và 0,5135 trên tập kiểm tra nội bộ. Ở ngưỡng cảnh báo 0,2679, mô hình phát hiện 65,55% số mẫu có cháy. Trong 100 cảnh báo, khoảng 41 trường hợp thực sự có cháy.
 Xem nhanh kết quả trong notebook 04
-Mục 10.4 cho biết cấu hình được chọn. Mục 11.2–11.3 trình bày các chỉ số và ma trận nhầm lẫn. Mục 12.1 dự đoán trên dữ liệu Kaggle. Mục 12.2 tổng hợp kết quả cuối cùng.
 
 Các notebook trong kho mã nguồn
 Notebook	Nội dung thực nghiệm	Mục trong báo cáo
@@ -61,7 +59,6 @@ So sánh hai cách biểu diễn chuỗi với KNN
 900 giá trị theo ngày	0,4362	0,4443
 AP kiểm tra nội bộ chênh lệch 0,0692. Hai thử nghiệm còn khác nhau về cách chuẩn hóa và phạm vi tinh chỉnh nên chưa thể quy toàn bộ chênh lệch cho việc trích xuất đặc trưng.
 
-Các kết quả trên lấy từ Bảng 4.24 và 4.28 trong [báo cáo đồ án](./DoAnChuyenNganh_DuDoanChayRung.pdf). Mô hình cần được kiểm chứng thêm ở địa điểm và thời điểm mới trước khi áp dụng vào cảnh báo thực tế.
 Thông tin đồ án
 Nguyễn Gia Nguyên · MSSV 110123239 · Lớp DA23TTB
 Giảng viên hướng dẫn ThS. Phạm Thị Trúc Mai
